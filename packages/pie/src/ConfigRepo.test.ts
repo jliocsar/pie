@@ -37,7 +37,7 @@ environment = "personal"
 repositories = [
   "jliocsar/pie",
   { repo = "jliocsar/nidus", dir = "nidus" },
-  { repo = "hapana-hub/hapana-gcp", integration = "hapana-gh-git" },
+  { repo = "acme-hub/acme-gcp", integration = "acme-gh-git" },
 ]
 skills = ["handoff"]
 mcp = ["fff", "executor"]
@@ -111,9 +111,9 @@ describe('loadConfig', () => {
           { repo: 'jliocsar/pie', dir: 'jliocsar/pie', integration: 'github' },
           { repo: 'jliocsar/nidus', dir: 'nidus', integration: 'github' },
           {
-            repo: 'hapana-hub/hapana-gcp',
-            dir: 'hapana-hub/hapana-gcp',
-            integration: 'hapana-gh-git',
+            repo: 'acme-hub/acme-gcp',
+            dir: 'acme-hub/acme-gcp',
+            integration: 'acme-gh-git',
           },
         ])
         expect(
@@ -419,7 +419,7 @@ describe('loadConfig', () => {
       description: 'an integration that is no hostname label',
       overrides: {
         'recipes/personal.toml': RECIPE_TOML.replace(
-          'integration = "hapana-gh-git"',
+          'integration = "acme-gh-git"',
           'integration = "evil.example/x"',
         ),
       },
