@@ -55,7 +55,7 @@ const PERMISSION_BITS = 0o777
 const PERSONAL_POD_TAGS = ['pie', 'pie-recipe-personal']
 const CHECKED_OUT_REPOSITORY_DIRECTORIES = ['jliocsar/pie', 'nidus']
 const TEMPORARY_FILE_RUN_PATTERN = /^(?<runner>exec --|sh|curl .*) \/\S*\/(?<fileName>[^/\s]+)$/u
-const INTEGRATIONS_WITH_LOCAL_REPOSITORIES = ['github', 'hapana-gh-git']
+const INTEGRATIONS_WITH_LOCAL_REPOSITORIES = ['github', 'acme-gh-git']
 
 const TOOL_AND_TASK_CALLS = [
   'bootstrap --only packages,tools --update',
@@ -901,13 +901,13 @@ describe('pie pod up', () => {
           yield* runGit([
             'init',
             '--quiet',
-            path.join(temporaryDirectory, 'hapana-gh-git', 'hapana-hub', 'hapana-gcp.git'),
+            path.join(temporaryDirectory, 'acme-gh-git', 'acme-hub', 'acme-gcp.git'),
           ])
           yield* commitToConfigSource(
             sourceDirectory,
             {
               'recipes/personal.toml':
-                'label = "Personal"\nenvironment = "personal"\nrepositories = [\n  { repo = "hapana-hub/hapana-gcp", integration = "hapana-gh-git" },\n  { repo = "hapana-hub/missing", integration = "hapana-gh-git" },\n]\n',
+                'label = "Personal"\nenvironment = "personal"\nrepositories = [\n  { repo = "acme-hub/acme-gcp", integration = "acme-gh-git" },\n  { repo = "acme-hub/missing", integration = "acme-gh-git" },\n]\n',
             },
             [],
           )
@@ -920,14 +920,14 @@ describe('pie pod up', () => {
           )
           const clonedRemoteUrl = yield* runGit([
             '-C',
-            path.join(homeOf('pod'), 'workspace', 'hapana-hub', 'hapana-gcp'),
+            path.join(homeOf('pod'), 'workspace', 'acme-hub', 'acme-gcp'),
             'remote',
             'get-url',
             'origin',
           ])
 
           expect(Str.trim(clonedRemoteUrl)).toBe(
-            'https://hapana-gh-git.int.exe.xyz/hapana-hub/hapana-gcp.git',
+            'https://acme-gh-git.int.exe.xyz/acme-hub/acme-gcp.git',
           )
           expect([configRepositoryFailure, recipeRepositoryFailure]).toMatchObject([
             {
@@ -936,14 +936,14 @@ describe('pie pod up', () => {
               integrationTag: 'pie',
             },
             {
-              repositoryName: 'hapana-hub/missing',
-              integrationName: 'hapana-gh-git',
+              repositoryName: 'acme-hub/missing',
+              integrationName: 'acme-gh-git',
               integrationTag: 'pie-recipe-personal',
             },
           ])
           expect(recipeRepositoryFailure).toBeInstanceOf(RepositoryUnreachable)
           expect(recipeRepositoryFailure.message).toContain(
-            'check that the hapana-gh-git integration is attached to tag:pie-recipe-personal',
+            'check that the acme-gh-git integration is attached to tag:pie-recipe-personal',
           )
         }),
       ),
